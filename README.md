@@ -119,6 +119,11 @@ Things to know:
   or while another git command is running.
 - In a project you only follow (`peers follow`), the only thing ever committed
   from your side is your own `peers/<you>/` folder, which carries your messages.
+- To commit your own files yourself, at moments you choose, set the space's
+  main-mode option `records_only` in `~/.peers/config.json`, for example
+  `"main": {"records_only": true, "interval": 900}`. The sync then commits only
+  your `peers/<you>/` folder (every `interval` seconds, default 60), and still
+  takes in others' changes and pushes the commits you made by hand.
 
 ## Separate branches instead
 

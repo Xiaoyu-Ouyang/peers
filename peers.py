@@ -1760,7 +1760,9 @@ def main_round(cfg, name, space, st):
     if not space.get("view_only"):
         adds, dels, skipped = live_plan(dict(space, live=space.get("main", {})), repo)
         st["skipped"] = {k: list(v) for k, v in skipped.items()}
-        if space.get("code"):  # a project I only follow: nothing but my own records folder is ever committed
+        # In a project I only follow, or in my own project with the main-mode option "records_only" (I commit my files
+        # myself; the sync pushes those commits), nothing but my own records folder is ever committed.
+        if space.get("code") or space.get("main", {}).get("records_only"):
             mine = f"peers/{me}/"
             adds = [(p_, s_) for p_, s_ in adds if p_.startswith(mine)]
             dels = [p_ for p_ in dels if p_.startswith(mine)]
